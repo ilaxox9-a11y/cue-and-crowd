@@ -3,8 +3,8 @@
 **IMS566 Advanced Web Design Development and Content Management, Individual Assignment**
 Developer: Jamilah binti Sulaiman Nasution
 
-🔗 **Live site:** https://USERNAME.github.io/cue-and-crowd/
-📁 **Repository:** https://github.com/USERNAME/cue-and-crowd
+🔗 **Live site:** https://ilaxox9-a11y.github.io/cue-and-crowd/
+📁 **Repository:** https://github.com/ilaxox9-a11y/cue-and-crowd
 
 ---
 
