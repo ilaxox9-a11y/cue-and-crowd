@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== Metadata (content management & SEO) ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in · Cue &amp; Crowd Emcee Booking Manager</title>
+  <meta name="description" content="Cue & Crowd is an emcee booking manager for tracking weddings, corporate dinners, official ceremonies and community events.">
+  <meta name="keywords" content="emcee, MC, booking manager, event hosting, Negeri Sembilan, IMS566">
+  <meta name="author" content="Jamilah binti Sulaiman Nasution">
+  <meta name="theme-color" content="#3b1f4a">
+  <!-- Open Graph tags for social media sharing -->
+  <meta property="og:title" content="Cue & Crowd · Emcee Booking Manager">
+  <meta property="og:description" content="Manage emcee bookings, clients and earnings in one place.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/logo.svg">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <!-- ===== Styles: Bootstrap 5, icons, font, custom theme ===== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="auth-page" data-page="login">
+
+  <main class="auth-wrap">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- ===== Left: introduction ===== -->
+        <section class="col-lg-6 auth-intro" aria-labelledby="introTitle">
+          <div class="d-flex align-items-center gap-2 mb-4">
+            <img src="assets/img/logo.svg" alt="Cue & Crowd logo" width="48" height="48">
+            <span class="fs-4 fw-bold">Cue <span class="text-gold">&amp;</span> Crowd</span>
+          </div>
+          <h1 id="introTitle">Every event, <span class="text-gold">on cue.</span></h1>
+          <p class="lead mb-4">A booking manager for emcees. Keep track of your events, clients and earnings in one place.</p>
+          <div class="feature"><i class="bi bi-calendar2-check"></i><div><strong>Bookings</strong><br><span class="small text-white-50">Search, add, edit and track the status of every job.</span></div></div>
+          <div class="feature"><i class="bi bi-people"></i><div><strong>Clients</strong><br><span class="small text-white-50">See who books you most and how much each client brings in.</span></div></div>
+          <div class="feature d-none d-sm-flex"><i class="bi bi-graph-up-arrow"></i><div><strong>Reports</strong><br><span class="small text-white-50">Charts of monthly bookings, income by event type and status.</span></div></div>
+        </section>
+
+        <!-- ===== Right: login / register card ===== -->
+        <section class="col-lg-5 offset-lg-1" aria-label="Log in or register">
+          <div class="card auth-card shadow-lg" id="authCard">
+            <div class="card-body p-4 p-md-5">
+
+              <!-- Messages from other pages (logged out / must log in) -->
+              <div id="pageNotice" class="alert d-none py-2 small" role="status"></div>
+
+              <!-- Tabs -->
+              <ul class="nav nav-pills nav-fill mb-4 bg-light rounded-3 p-1" id="authTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#loginPane" type="button" role="tab" aria-controls="loginPane" aria-selected="true">Log in</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="register-tab" data-bs-toggle="pill" data-bs-target="#registerPane" type="button" role="tab" aria-controls="registerPane" aria-selected="false">Register</button>
+                </li>
+              </ul>
+
+              <div class="tab-content">
+                <!-- ===== LOGIN FORM ===== -->
+                <div class="tab-pane fade show active" id="loginPane" role="tabpanel" aria-labelledby="login-tab">
+                  <h2 class="h4 mb-1">Welcome back</h2>
+                  <p class="text-muted small mb-4">Log in to manage your bookings.</p>
+
+                  <!-- Error message shown when login fails -->
+                  <div id="loginError" class="alert alert-danger d-none py-2 small" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i><span></span>
+                  </div>
+
+                  <form id="loginForm" novalidate>
+                    <div class="mb-3">
+                      <label for="loginUsername" class="form-label small fw-semibold">Username</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input type="text" class="form-control" id="loginUsername" autocomplete="username" placeholder="e.g. jamilah" required>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="loginPassword" class="form-label small fw-semibold">Password</label>
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" class="form-control" id="loginPassword" autocomplete="current-password" placeholder="Your password" required>
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword" aria-label="Show password"><i class="bi bi-eye"></i></button>
+                      </div>
+                    </div>
+                    <div class="form-check mb-4">
+                      <input class="form-check-input" type="checkbox" id="rememberMe">
+                      <label class="form-check-label small" for="rememberMe">Remember me on this device</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                      <i class="bi bi-box-arrow-in-right me-1"></i>Log in
+                    </button>
+                  </form>
+
+                  <!-- Demo credentials for the lecturer -->
+                  <div class="demo-box p-3 mt-4">
+                    <div class="fw-semibold mb-1"><i class="bi bi-info-circle me-1"></i>Demo accounts</div>
+                    <div>Emcee: <code>jamilah</code> / <code>emcee2026</code></div>
+                    <div>Admin: <code>admin</code> / <code>admin123</code></div>
+                  </div>
+                </div>
+
+                <!-- ===== REGISTER FORM ===== -->
+                <div class="tab-pane fade" id="registerPane" role="tabpanel" aria-labelledby="register-tab">
+                  <h2 class="h4 mb-1">Create an account</h2>
+                  <p class="text-muted small mb-4">Accounts are saved in this browser only (prototype).</p>
+
+                  <div id="registerSuccess" class="alert alert-success d-none py-2 small" role="status"></div>
+
+                  <form id="registerForm" novalidate>
+                    <div class="mb-3">
+                      <label for="regName" class="form-label small fw-semibold">Full name</label>
+                      <input type="text" class="form-control" id="regName" autocomplete="name" required>
+                      <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                      <div class="col-sm-6">
+                        <label for="regUsername" class="form-label small fw-semibold">Username</label>
+                        <input type="text" class="form-control" id="regUsername" autocomplete="username" required>
+                        <div class="invalid-feedback"></div>
+                      </div>
+                      <div class="col-sm-6">
+                        <label for="regEmail" class="form-label small fw-semibold">Email</label>
+                        <input type="email" class="form-control" id="regEmail" autocomplete="email" required>
+                        <div class="invalid-feedback"></div>
+                      </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                      <div class="col-sm-6">
+                        <label for="regPassword" class="form-label small fw-semibold">Password</label>
+                        <input type="password" class="form-control" id="regPassword" autocomplete="new-password" required>
+                        <div class="invalid-feedback"></div>
+                      </div>
+                      <div class="col-sm-6">
+                        <label for="regConfirm" class="form-label small fw-semibold">Confirm password</label>
+                        <input type="password" class="form-control" id="regConfirm" autocomplete="new-password" required>
+                        <div class="invalid-feedback"></div>
+                      </div>
+                    </div>
+                    <div class="form-check mb-4">
+                      <input class="form-check-input" type="checkbox" id="regTerms" required>
+                      <label class="form-check-label small" for="regTerms">I agree to the <a href="terms.html">Terms &amp; Conditions</a></label>
+                      <div class="invalid-feedback">You must agree before registering.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2"><i class="bi bi-person-plus me-1"></i>Register</button>
+                  </form>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <!-- ===== Scripts ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

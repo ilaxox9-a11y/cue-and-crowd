@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== Metadata ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clients · Cue &amp; Crowd Emcee Booking Manager</title>
+  <meta name="description" content="Directory of emcee clients with contact details, number of jobs and total income per client.">
+  <meta name="keywords" content="emcee clients, event clients, client directory, Negeri Sembilan">
+  <meta name="author" content="Jamilah binti Sulaiman Nasution">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3b1f4a">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>Auth.requireAuth();</script>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="clients">
+
+  <nav id="app-navbar"></nav>
+
+  <main class="container">
+
+    <!-- ===== Page header ===== -->
+    <header class="page-header">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Clients</li>
+        </ol>
+      </nav>
+      <h1>Clients</h1>
+      <p class="lead">Everyone who has booked you, with their jobs and total income.</p>
+    </header>
+
+    <!-- ===== Summary strip ===== -->
+    <section class="row g-3 mb-4" aria-label="Client summary">
+      <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-value" id="sumClients">0</div><div class="stat-label">Clients</div></div></div>
+      <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-value" id="sumRepeat">0</div><div class="stat-label">Repeat clients (2+ jobs)</div></div></div>
+      <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-value" id="sumAvg">RM 0</div><div class="stat-label">Average income per client</div></div></div>
+      <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-value fs-5" id="sumTopType">—</div><div class="stat-label">Biggest client group</div></div></div>
+    </section>
+
+    <!-- ===== Filters ===== -->
+    <section class="card mb-4" aria-label="Search and filter clients">
+      <div class="card-body">
+        <div class="row g-2 g-md-3 align-items-end">
+          <div class="col-12 col-md-5">
+            <label for="clientSearch" class="form-label small fw-semibold">Search</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input type="search" id="clientSearch" class="form-control" placeholder="Name, contact person or city">
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <label for="clientType" class="form-label small fw-semibold">Client type</label>
+            <select id="clientType" class="form-select"><option value="">All types</option></select>
+          </div>
+          <div class="col-6 col-md-3">
+            <label for="clientSort" class="form-label small fw-semibold">Sort by</label>
+            <select id="clientSort" class="form-select">
+              <option value="income">Highest income</option>
+              <option value="jobs">Most jobs</option>
+              <option value="name">Name (A–Z)</option>
+              <option value="since">Newest client</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Client grid ===== -->
+    <section aria-labelledby="gridTitle">
+      <h2 class="visually-hidden" id="gridTitle">Client list</h2>
+      <p class="small text-muted" id="clientCount"></p>
+      <div class="row g-3 g-lg-4" id="clientGrid"></div>
+    </section>
+  </main>
+
+  <!-- ===== Client detail modal ===== -->
+  <div class="modal fade" id="clientModal" tabindex="-1" aria-labelledby="clientModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="clientModalTitle">Client</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="clientModalBody"></div>
+        <div class="modal-footer">
+          <a href="bookings.html" class="btn btn-outline-primary" id="clientBookingsLink"><i class="bi bi-calendar-event me-1"></i>Open in Bookings</a>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="app-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/clients.js"></script>
+</body>
+</html>
