@@ -26,7 +26,7 @@ It is a front-end only prototype made with Bootstrap 5 and Chart.js and hosted o
 | Data view 1: Bookings | Table of all bookings with search, filters (type, status, upcoming/past) and sortable columns. Add, edit and delete bookings using Bootstrap modals. Export to CSV and reset the sample data. |
 | Data view 2: Clients | Client cards with search, filter by type and sorting. Each card shows jobs done, upcoming jobs and income. "View history" opens the client's past bookings. |
 | Data visualisation: Reports | Three Chart.js charts calculated from the booking data: bar + line (bookings and income per month), horizontal bar (income by event type) and doughnut (status). Changing the year updates all charts, cards and the table. Hover shows tooltips, and clicking a slice of the status doughnut opens the Bookings page filtered by that status. Each chart has a short explanation, and the summary can be downloaded as CSV. |
-| Footer & content management | Same footer on every page. Every page has its own `<title>`, meta description, keywords, author and Open Graph tags. Pages use semantic tags (`header`, `main`, `section`, `article`, `footer`). There is also a Terms & Conditions page. |
+| Footer & content management | Same footer on every page, with links to all pages, the Terms page and this GitHub repo. Every page has its own `<title>`, meta description, keywords, author and Open Graph tags. Pages use semantic tags (`header`, `main`, `section`, `article`, `footer`). There is also a Terms & Conditions page. |
 | Responsive design | Bootstrap grid, collapsing navbar, scrolling tables, and some table columns hidden on small screens. Tested in Google Chrome on desktop and in mobile view. |
 
 ## 3. How to test the login

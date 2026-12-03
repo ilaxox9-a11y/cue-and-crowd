@@ -101,6 +101,7 @@ function renderFooter() {
             <li>IMS566 Individual Assignment</li>
             <li>Built with Bootstrap 5 &amp; Chart.js</li>
             <li>Prototype, sample data only</li>
+            <li><a href="https://github.com/ilaxox9-a11y/cue-and-crowd" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>Source code on GitHub</a></li>
           </ul>
         </div>
       </div>
