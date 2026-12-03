@@ -1,21 +1,14 @@
-/* =========================================================================
-   layout.js — Shared navigation bar and footer
-   -------------------------------------------------------------------------
-   Every page has <nav id="app-navbar"></nav> and <footer id="app-footer">.
-   This script fills them in, so the menu and footer are identical on all
-   pages and only need to be edited in one place (content management).
-   The active menu item comes from <body data-page="...">.
-   ========================================================================= */
+// layout.js
+// Builds the navbar and footer for every page, so I only edit them here.
+// The active link is taken from <body data-page="...">.
 
-/* Menu items: one place to add/rename pages */
 const NAV_ITEMS = [
-  { page: "dashboard", href: "dashboard.html", icon: "bi-speedometer2",    label: "Dashboard" },
-  { page: "bookings",  href: "bookings.html",  icon: "bi-calendar-event",  label: "Bookings" },
-  { page: "clients",   href: "clients.html",   icon: "bi-people",          label: "Clients" },
-  { page: "reports",   href: "reports.html",   icon: "bi-bar-chart-line",  label: "Reports" }
+  { page: "dashboard", href: "dashboard.html", icon: "bi-speedometer2",   label: "Dashboard" },
+  { page: "bookings",  href: "bookings.html",  icon: "bi-calendar-event", label: "Bookings" },
+  { page: "clients",   href: "clients.html",   icon: "bi-people",         label: "Clients" },
+  { page: "reports",   href: "reports.html",   icon: "bi-bar-chart-line", label: "Reports" }
 ];
 
-/** Build the responsive Bootstrap navbar. */
 function renderNavbar() {
   const nav = document.getElementById("app-navbar");
   if (!nav) return;
@@ -23,16 +16,20 @@ function renderNavbar() {
   const current = document.body.dataset.page;
   const user = Auth.currentUser();
 
-  const links = NAV_ITEMS.map(item => `
+  const links = NAV_ITEMS.map(item => {
+    const active = item.page === current;
+    return `
       <li class="nav-item">
-        <a class="nav-link ${item.page === current ? "active" : ""}" href="${item.href}"
-           ${item.page === current ? 'aria-current="page"' : ""}>
+        <a class="nav-link ${active ? "active" : ""}" href="${item.href}" ${active ? 'aria-current="page"' : ""}>
           <i class="bi ${item.icon} me-1"></i>${item.label}
         </a>
-      </li>`).join("");
+      </li>`;
+  }).join("");
 
-  // Guests (e.g. on the Terms page) only see a "Log in" button.
-  const right = user ? `
+  // guests only reach the Terms page, so they just get a Log in button
+  let right = `<a href="index.html" class="btn btn-gold btn-sm">Log in</a>`;
+  if (user) {
+    right = `
       <div class="dropdown">
         <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
           <span class="avatar">${Fmt.esc(user.name.charAt(0))}</span>
@@ -44,7 +41,8 @@ function renderNavbar() {
           <li><hr class="dropdown-divider"></li>
           <li><button class="dropdown-item text-danger" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Log out</button></li>
         </ul>
-      </div>` : `<a href="index.html" class="btn btn-gold btn-sm">Log in</a>`;
+      </div>`;
+  }
 
   nav.className = "navbar navbar-expand-lg navbar-dark app-navbar sticky-top";
   nav.setAttribute("aria-label", "Main navigation");
@@ -69,12 +67,14 @@ function renderNavbar() {
   if (logoutBtn) logoutBtn.addEventListener("click", () => Auth.logout());
 }
 
-/** Build the shared footer. */
 function renderFooter() {
   const footer = document.getElementById("app-footer");
   if (!footer) return;
-  const year = new Date().getFullYear();
+
   const user = Auth.currentUser();
+  const pageLinks = user
+    ? NAV_ITEMS.map(i => `<li><a href="${i.href}">${i.label}</a></li>`).join("")
+    : `<li><a href="index.html">Log in / Register</a></li>`;
 
   footer.className = "app-footer mt-auto";
   footer.innerHTML = `
@@ -91,7 +91,7 @@ function renderFooter() {
         <div class="col-6 col-md-3">
           <h2 class="footer-title">Pages</h2>
           <ul class="list-unstyled small mb-0">
-            ${user ? NAV_ITEMS.map(i => `<li><a href="${i.href}">${i.label}</a></li>`).join("") : `<li><a href="index.html">Log in / Register</a></li>`}
+            ${pageLinks}
             <li><a href="terms.html">Terms &amp; Conditions</a></li>
           </ul>
         </div>
@@ -100,19 +100,18 @@ function renderFooter() {
           <ul class="list-unstyled small mb-0 text-footer">
             <li>IMS566 Individual Assignment</li>
             <li>Built with Bootstrap 5 &amp; Chart.js</li>
-            <li>Prototype · sample data only</li>
+            <li>Prototype, sample data only</li>
           </ul>
         </div>
       </div>
       <hr class="footer-rule">
       <div class="d-flex flex-column flex-sm-row justify-content-between small text-footer gap-1">
-        <span>&copy; ${year} Cue &amp; Crowd · Jamilah binti Sulaiman Nasution</span>
+        <span>&copy; ${new Date().getFullYear()} Cue &amp; Crowd · Jamilah binti Sulaiman Nasution</span>
         <span>Version 1.0</span>
       </div>
     </div>`;
 }
 
-/* Run when the page has loaded */
 document.addEventListener("DOMContentLoaded", () => {
   renderNavbar();
   renderFooter();

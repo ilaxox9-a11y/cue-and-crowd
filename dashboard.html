@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- ===== Metadata ===== -->
+  <!-- meta tags -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard · Cue &amp; Crowd Emcee Booking Manager</title>
@@ -10,14 +10,20 @@
   <meta name="author" content="Jamilah binti Sulaiman Nasution">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#3b1f4a">
+  <meta property="og:title" content="Dashboard · Cue &amp; Crowd">
+  <meta property="og:description" content="Dashboard summary of emcee bookings: upcoming events, income earned, booking status and top clients.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cue &amp; Crowd">
+  <meta property="og:url" content="https://ilaxox9-a11y.github.io/cue-and-crowd/dashboard.html">
+  <meta property="og:image" content="https://ilaxox9-a11y.github.io/cue-and-crowd/assets/img/logo.svg">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 
-  <!-- Guard: send guests back to the login page before anything renders -->
+  <!-- not logged in? go back to login before the page shows -->
   <script src="assets/js/data.js"></script>
   <script src="assets/js/auth.js"></script>
   <script>Auth.requireAuth();</script>
 
-  <!-- ===== Styles ===== -->
+  <!-- CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,12 +31,12 @@
 </head>
 <body data-page="dashboard">
 
-  <!-- Shared navigation bar (filled by layout.js) -->
+  <!-- navbar + footer are built by layout.js -->
   <nav id="app-navbar"></nav>
 
   <main class="container">
 
-    <!-- ===== Welcome banner ===== -->
+    <!-- Welcome banner -->
     <section class="welcome-banner mt-4 mb-4" aria-labelledby="welcomeTitle">
       <div class="row align-items-center position-relative" style="z-index:1">
         <div class="col-md-8">
@@ -44,7 +50,7 @@
       </div>
     </section>
 
-    <!-- ===== Key figures ===== -->
+    <!-- Key figures -->
     <section aria-label="Key figures" class="row g-3 g-lg-4 mb-4">
       <div class="col-6 col-lg-3">
         <div class="card stat-card">
@@ -76,7 +82,7 @@
       </div>
     </section>
 
-    <!-- ===== Charts ===== -->
+    <!-- Charts -->
     <section class="row g-3 g-lg-4 mb-4" aria-label="Charts">
       <div class="col-lg-8">
         <div class="card h-100">
@@ -94,12 +100,13 @@
           <div class="card-header"><h2 class="card-title-sm">Booking status</h2></div>
           <div class="card-body">
             <div class="chart-box"><canvas id="statusChart" aria-label="Doughnut chart of booking status" role="img"></canvas></div>
+            <p class="small text-muted text-center mt-2 mb-0"><i class="bi bi-hand-index me-1"></i>Click a slice to open those bookings</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Upcoming events & top clients ===== -->
+    <!-- Upcoming events & top clients -->
     <section class="row g-3 g-lg-4">
       <div class="col-lg-7">
         <div class="card h-100">
@@ -131,7 +138,7 @@
   <!-- Shared footer (filled by layout.js) -->
   <footer id="app-footer"></footer>
 
-  <!-- ===== Scripts ===== -->
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="assets/js/layout.js"></script>

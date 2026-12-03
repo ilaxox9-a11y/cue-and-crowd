@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- ===== Metadata ===== -->
+  <!-- meta tags -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clients · Cue &amp; Crowd Emcee Booking Manager</title>
@@ -10,6 +10,12 @@
   <meta name="author" content="Jamilah binti Sulaiman Nasution">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#3b1f4a">
+  <meta property="og:title" content="Clients · Cue &amp; Crowd">
+  <meta property="og:description" content="Directory of emcee clients with contact details, number of jobs and total income per client.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cue &amp; Crowd">
+  <meta property="og:url" content="https://ilaxox9-a11y.github.io/cue-and-crowd/clients.html">
+  <meta property="og:image" content="https://ilaxox9-a11y.github.io/cue-and-crowd/assets/img/logo.svg">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 
   <script src="assets/js/data.js"></script>
@@ -27,7 +33,7 @@
 
   <main class="container">
 
-    <!-- ===== Page header ===== -->
+    <!-- Page header -->
     <header class="page-header">
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
@@ -39,7 +45,7 @@
       <p class="lead">Everyone who has booked you, with their jobs and total income.</p>
     </header>
 
-    <!-- ===== Summary strip ===== -->
+    <!-- Summary strip -->
     <section class="row g-3 mb-4" aria-label="Client summary">
       <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-value" id="sumClients">0</div><div class="stat-label">Clients</div></div></div>
       <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-value" id="sumRepeat">0</div><div class="stat-label">Repeat clients (2+ jobs)</div></div></div>
@@ -47,7 +53,7 @@
       <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-value fs-5" id="sumTopType">—</div><div class="stat-label">Biggest client group</div></div></div>
     </section>
 
-    <!-- ===== Filters ===== -->
+    <!-- Filters -->
     <section class="card mb-4" aria-label="Search and filter clients">
       <div class="card-body">
         <div class="row g-2 g-md-3 align-items-end">
@@ -75,7 +81,7 @@
       </div>
     </section>
 
-    <!-- ===== Client grid ===== -->
+    <!-- Client grid -->
     <section aria-labelledby="gridTitle">
       <h2 class="visually-hidden" id="gridTitle">Client list</h2>
       <p class="small text-muted" id="clientCount"></p>
@@ -83,7 +89,7 @@
     </section>
   </main>
 
-  <!-- ===== Client detail modal ===== -->
+  <!-- Client detail modal -->
   <div class="modal fade" id="clientModal" tabindex="-1" aria-labelledby="clientModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
       <div class="modal-content">

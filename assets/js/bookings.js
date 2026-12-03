@@ -1,45 +1,44 @@
-/* =========================================================================
-   bookings.js — Bookings data view: search, filter, sort, add/edit/delete
-   ========================================================================= */
+// bookings.js - booking table: search, filter, sort, add / edit / delete, CSV
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* ---------- Page state ---------- */
   let bookings = DataStore.getBookings();
   const clients = DataStore.getClients();
   let sortKey = "date";
-  let sortAsc = false;            // newest first
+  let sortAsc = false; // newest first by default
   let deleteId = null;
 
-  /* ---------- Element references ---------- */
-  const el = id => document.getElementById(id);
-  const rows = el("bookingRows");
-  const bookingModal = new bootstrap.Modal(el("bookingModal"));
-  const deleteModal = new bootstrap.Modal(el("deleteModal"));
-  const toast = new bootstrap.Toast(el("toast"), { delay: 2500 });
+  const $ = id => document.getElementById(id);
+  const rows = $("bookingRows");
+  const bookingModal = new bootstrap.Modal($("bookingModal"));
+  const deleteModal = new bootstrap.Modal($("deleteModal"));
+  const toast = new bootstrap.Toast($("toast"), { delay: 2500 });
+  const filterIds = ["searchInput", "typeFilter", "statusFilter", "whenFilter"];
 
-  /* ---------- Fill the dropdown lists ---------- */
-  const options = (list, selected) => list.map(v => `<option value="${Fmt.esc(v)}" ${v === selected ? "selected" : ""}>${Fmt.esc(v)}</option>`).join("");
-  el("typeFilter").insertAdjacentHTML("beforeend", options(EVENT_TYPES));
-  el("statusFilter").insertAdjacentHTML("beforeend", options(STATUSES));
-  el("fType").innerHTML = options(EVENT_TYPES);
-  el("fStatus").innerHTML = options(STATUSES);
-  el("fClient").innerHTML = clients.map(c => `<option value="${c.id}">${Fmt.esc(c.name)}</option>`).join("");
+  // fill the dropdowns
+  const options = list => list.map(v => `<option value="${Fmt.esc(v)}">${Fmt.esc(v)}</option>`).join("");
+  $("typeFilter").insertAdjacentHTML("beforeend", options(EVENT_TYPES));
+  $("statusFilter").insertAdjacentHTML("beforeend", options(STATUSES));
+  $("fType").innerHTML = options(EVENT_TYPES);
+  $("fStatus").innerHTML = options(STATUSES);
+  $("fClient").innerHTML = clients.map(c => `<option value="${c.id}">${Fmt.esc(c.name)}</option>`).join("");
 
-  // Allow links like bookings.html?status=Pending or ?client=C01 or ?new=1
+  // other pages can link here with ?status=Pending, ?client=C01 or ?new=1
   const params = new URLSearchParams(location.search);
-  if (params.get("status")) el("statusFilter").value = params.get("status");
-  if (params.get("client")) el("searchInput").value = params.get("client");
+  if (params.get("status")) $("statusFilter").value = params.get("status");
+  if (params.get("client")) $("searchInput").value = params.get("client");
 
-  /* ---------- Helpers ---------- */
   const clientName = id => (clients.find(c => c.id === id) || {}).name || "—";
-  const showToast = msg => { el("toastText").textContent = msg; toast.show(); };
 
-  /** Apply search + filters + sorting, then return the list to display. */
+  function showToast(msg) {
+    $("toastText").textContent = msg;
+    toast.show();
+  }
+
   function filtered() {
-    const q = el("searchInput").value.trim().toLowerCase();
-    const type = el("typeFilter").value;
-    const status = el("statusFilter").value;
-    const when = el("whenFilter").value;
+    const q = $("searchInput").value.trim().toLowerCase();
+    const type = $("typeFilter").value;
+    const status = $("statusFilter").value;
+    const when = $("whenFilter").value;
     const today = todayISO();
 
     return bookings
@@ -48,23 +47,28 @@ document.addEventListener("DOMContentLoaded", () => {
       .filter(b => !status || b.status === status)
       .filter(b => !when || (when === "upcoming" ? b.date >= today : b.date < today))
       .sort((a, b) => {
-        let x = a[sortKey], y = b[sortKey];
-        if (sortKey === "date") { x = a.date + a.time; y = b.date + b.time; }
+        let x = a[sortKey];
+        let y = b[sortKey];
+        if (sortKey === "date") {
+          x = a.date + a.time;
+          y = b.date + b.time;
+        }
         if (typeof x === "number") return sortAsc ? x - y : y - x;
         return sortAsc ? String(x).localeCompare(y) : String(y).localeCompare(x);
       });
   }
 
-  /** Draw the table rows. */
   function render() {
     const list = filtered();
-    el("resultCount").textContent = `${list.length} of ${bookings.length} bookings`;
-    el("shownTotal").textContent = Fmt.rm(list.filter(b => b.status !== "Cancelled").reduce((s, b) => s + Number(b.fee), 0));
+    const shownFee = list.filter(b => b.status !== "Cancelled").reduce((s, b) => s + Number(b.fee), 0);
+    $("resultCount").textContent = `${list.length} of ${bookings.length} bookings`;
+    $("shownTotal").textContent = Fmt.rm(shownFee);
 
-    // Update sort arrows
+    // arrow icon on the column being sorted
     document.querySelectorAll("th.sortable").forEach(th => {
       const icon = th.querySelector(".bi");
-      icon.className = "bi " + (th.dataset.sort === sortKey ? (sortAsc ? "bi-sort-up" : "bi-sort-down") : "bi-arrow-down-up");
+      if (th.dataset.sort === sortKey) icon.className = "bi " + (sortAsc ? "bi-sort-up" : "bi-sort-down");
+      else icon.className = "bi bi-arrow-down-up";
     });
 
     if (!list.length) {
@@ -94,63 +98,71 @@ document.addEventListener("DOMContentLoaded", () => {
       </tr>`).join("");
   }
 
-  /* ---------- Open the form (empty for new, filled for edit) ---------- */
+  // same modal for new and edit; pass null for a new booking
   function openForm(booking) {
-    const form = el("bookingForm");
+    const form = $("bookingForm");
     form.classList.remove("was-validated");
     form.reset();
-    el("bookingModalTitle").textContent = booking ? `Edit booking ${booking.id}` : "New booking";
-    el("fId").value = booking ? booking.id : "";
+    $("bookingModalTitle").textContent = booking ? `Edit booking ${booking.id}` : "New booking";
+    $("fId").value = booking ? booking.id : "";
+
     if (booking) {
-      el("fEvent").value = booking.event;
-      el("fType").value = booking.type;
-      el("fClient").value = booking.clientId;
-      el("fVenue").value = booking.venue;
-      el("fDate").value = booking.date;
-      el("fTime").value = booking.time;
-      el("fGuests").value = booking.guests;
-      el("fFee").value = booking.fee;
-      el("fStatus").value = booking.status;
-      el("fNotes").value = booking.notes || "";
+      $("fEvent").value = booking.event;
+      $("fType").value = booking.type;
+      $("fClient").value = booking.clientId;
+      $("fVenue").value = booking.venue;
+      $("fDate").value = booking.date;
+      $("fTime").value = booking.time;
+      $("fGuests").value = booking.guests;
+      $("fFee").value = booking.fee;
+      $("fStatus").value = booking.status;
+      $("fNotes").value = booking.notes || "";
     } else {
-      el("fStatus").value = "Pending";
-      el("fDate").value = todayISO();
-      el("fTime").value = "10:00";
+      $("fStatus").value = "Pending";
+      $("fDate").value = todayISO();
+      $("fTime").value = "10:00";
     }
     bookingModal.show();
   }
 
-  /* ---------- Events ---------- */
-  ["searchInput", "typeFilter", "statusFilter", "whenFilter"].forEach(id => el(id).addEventListener("input", render));
+  filterIds.forEach(id => $(id).addEventListener("input", render));
 
-  el("clearFilters").addEventListener("click", () => {
-    ["searchInput", "typeFilter", "statusFilter", "whenFilter"].forEach(id => el(id).value = "");
+  $("clearFilters").addEventListener("click", () => {
+    filterIds.forEach(id => $(id).value = "");
     render();
   });
 
-  // Click a column header to sort (click again to reverse)
-  document.querySelectorAll("th.sortable").forEach(th => th.addEventListener("click", () => {
-    if (sortKey === th.dataset.sort) sortAsc = !sortAsc;
-    else { sortKey = th.dataset.sort; sortAsc = th.dataset.sort === "event"; }
-    render();
-  }));
+  // click a header to sort, click again to flip the order
+  document.querySelectorAll("th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      if (sortKey === th.dataset.sort) {
+        sortAsc = !sortAsc;
+      } else {
+        sortKey = th.dataset.sort;
+        sortAsc = sortKey === "event"; // A-Z for names, biggest first for numbers
+      }
+      render();
+    });
+  });
 
-  el("addBtn").addEventListener("click", () => openForm(null));
+  $("addBtn").addEventListener("click", () => openForm(null));
 
-  // Edit / delete buttons (event delegation on the table body)
+  // one listener on the table body for all edit/delete buttons
   rows.addEventListener("click", e => {
     const btn = e.target.closest("button");
     if (!btn) return;
     const booking = bookings.find(b => b.id === btn.dataset.id);
+
     if (btn.classList.contains("js-edit")) openForm(booking);
+
     if (btn.classList.contains("js-delete")) {
       deleteId = booking.id;
-      el("deleteText").innerHTML = `This will remove <strong>${Fmt.esc(booking.event)}</strong> (${booking.id}) on ${Fmt.date(booking.date)}.`;
+      $("deleteText").innerHTML = `This will remove <strong>${Fmt.esc(booking.event)}</strong> (${booking.id}) on ${Fmt.date(booking.date)}.`;
       deleteModal.show();
     }
   });
 
-  el("confirmDelete").addEventListener("click", () => {
+  $("confirmDelete").addEventListener("click", () => {
     bookings = bookings.filter(b => b.id !== deleteId);
     DataStore.saveBookings(bookings);
     deleteModal.hide();
@@ -158,38 +170,42 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast(`Booking ${deleteId} deleted.`);
   });
 
-  // Save (create or update)
-  el("bookingForm").addEventListener("submit", e => {
+  $("bookingForm").addEventListener("submit", e => {
     e.preventDefault();
     const form = e.target;
-    if (!form.checkValidity()) {          // uses HTML5 "required" rules
+
+    // let the browser check the "required" fields first
+    if (!form.checkValidity()) {
       form.classList.add("was-validated");
       return;
     }
-    const id = el("fId").value;
+
+    const id = $("fId").value;
     const record = {
       id: id || DataStore.nextBookingId(),
-      clientId: el("fClient").value,
-      event: el("fEvent").value.trim(),
-      type: el("fType").value,
-      date: el("fDate").value,
-      time: el("fTime").value,
-      venue: el("fVenue").value.trim(),
-      guests: Number(el("fGuests").value) || 0,
-      fee: Number(el("fFee").value) || 0,
-      status: el("fStatus").value,
-      notes: el("fNotes").value.trim()
+      clientId: $("fClient").value,
+      event: $("fEvent").value.trim(),
+      type: $("fType").value,
+      date: $("fDate").value,
+      time: $("fTime").value,
+      venue: $("fVenue").value.trim(),
+      guests: Number($("fGuests").value) || 0,
+      fee: Number($("fFee").value) || 0,
+      status: $("fStatus").value,
+      notes: $("fNotes").value.trim()
     };
+
     if (id) bookings = bookings.map(b => (b.id === id ? record : b));
     else bookings.push(record);
+
     DataStore.saveBookings(bookings);
     bookingModal.hide();
     render();
     showToast(id ? `Booking ${id} updated.` : `Booking ${record.id} added.`);
   });
 
-  // Download the currently shown rows as a CSV file
-  el("exportBtn").addEventListener("click", () => {
+  // exports only what is showing after filters
+  $("exportBtn").addEventListener("click", () => {
     const data = filtered().map(b => ({
       ID: b.id, Date: b.date, Time: b.time, Event: b.event, Client: clientName(b.clientId),
       Type: b.type, Venue: b.venue, Guests: b.guests, Fee_RM: b.fee, Status: b.status, Notes: b.notes
@@ -198,14 +214,13 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast(`Exported ${data.length} bookings.`);
   });
 
-  el("resetBtn").addEventListener("click", () => {
+  $("resetBtn").addEventListener("click", () => {
     DataStore.reset();
     bookings = DataStore.getBookings();
     render();
     showToast("Sample data restored.");
   });
 
-  /* ---------- First draw ---------- */
   render();
   if (params.has("new")) openForm(null);
 });

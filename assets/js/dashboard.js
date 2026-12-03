@@ -1,6 +1,4 @@
-/* =========================================================================
-   dashboard.js — Fills the dashboard with live figures from the data
-   ========================================================================= */
+// dashboard.js - fills in the dashboard from the booking data
 
 document.addEventListener("DOMContentLoaded", () => {
   const user = Auth.currentUser();
@@ -8,38 +6,39 @@ document.addEventListener("DOMContentLoaded", () => {
   const clients = DataStore.getClients();
   const today = todayISO();
   const year = Stats.reportYear(bookings);
+  const $ = id => document.getElementById(id);
 
-  /* ---------- Welcome banner ---------- */
-  document.getElementById("welcomeTitle").textContent = `Welcome back, ${user.name.split(" ")[0]}!`;
-  document.getElementById("todayLabel").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  document.querySelectorAll(".js-year").forEach(el => el.textContent = year);
+  // welcome banner
+  $("welcomeTitle").textContent = `Welcome back, ${user.name.split(" ")[0]}!`;
+  $("todayLabel").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  document.querySelectorAll(".js-year").forEach(span => span.textContent = year);
 
-  // Upcoming = today or later, not cancelled/completed, sorted by date
+  // upcoming = from today onwards, still Confirmed or Pending
   const upcoming = bookings
     .filter(b => b.date >= today && (b.status === "Confirmed" || b.status === "Pending"))
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 
   const next = upcoming[0];
-  document.getElementById("nextEventText").innerHTML = next
+  $("nextEventText").innerHTML = next
     ? `Your next event is <strong>${Fmt.esc(next.event)}</strong> on ${Fmt.date(next.date)} at ${Fmt.time(next.time)}, ${Fmt.esc(next.venue)}.`
     : "You have no upcoming events. Time to add a new booking!";
 
-  /* ---------- Key figures ---------- */
-  const yearBookings = Stats.inYear(bookings, year).filter(b => b.status !== "Cancelled");
-  const earned = Stats.inYear(bookings, year).filter(b => b.status === "Completed").reduce((s, b) => s + Number(b.fee), 0);
-  document.getElementById("statTotal").textContent = yearBookings.length;
-  document.getElementById("statUpcoming").textContent = upcoming.length;
-  document.getElementById("statIncome").textContent = Fmt.rm(earned);
-  document.getElementById("statPending").textContent = bookings.filter(b => b.status === "Pending").length;
+  // the 4 stat cards
+  const thisYear = Stats.inYear(bookings, year);
+  const earned = thisYear.filter(b => b.status === "Completed").reduce((s, b) => s + Number(b.fee), 0);
 
-  /* ---------- Charts ---------- */
+  $("statTotal").textContent = thisYear.filter(b => b.status !== "Cancelled").length;
+  $("statUpcoming").textContent = upcoming.length;
+  $("statIncome").textContent = Fmt.rm(earned);
+  $("statPending").textContent = bookings.filter(b => b.status === "Pending").length;
+
   if (window.Chart) {
     drawMonthlyChart("monthlyChart", bookings, year);
     drawStatusChart("statusChart", bookings);
   }
 
-  /* ---------- Next 5 events ---------- */
-  const list = document.getElementById("upcomingList");
+  // next 5 events list
+  const list = $("upcomingList");
   if (!upcoming.length) {
     list.innerHTML = `<li class="list-group-item empty-state"><i class="bi bi-calendar-x"></i>No upcoming events.</li>`;
   } else {
@@ -61,8 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }).join("");
   }
 
-  /* ---------- Top clients ---------- */
-  document.getElementById("topClients").innerHTML = Stats.topClients(bookings, clients).map((c, i) => `
+  // top 5 clients by income
+  $("topClients").innerHTML = Stats.topClients(bookings, clients).map((c, i) => `
     <tr>
       <td><span class="text-muted me-2">${i + 1}.</span>${Fmt.esc(c.name)}</td>
       <td class="text-end">${c.jobs}</td>

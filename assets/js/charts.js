@@ -1,10 +1,7 @@
-/* =========================================================================
-   charts.js — Shared Chart.js settings and data calculations
-   Used by dashboard.html and reports.html so both pages show the same
-   numbers calculated from the same booking data.
-   ========================================================================= */
+// charts.js
+// Chart.js setup + the calculations behind the charts.
+// Dashboard and Reports both use this file so their numbers always match.
 
-/* Brand colours for charts */
 const CHART_COLORS = {
   plum: "#3b1f4a",
   plumLight: "rgba(59, 31, 74, 0.75)",
@@ -15,7 +12,7 @@ const CHART_COLORS = {
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/* Global Chart.js defaults (font, colours, tooltips) */
+// same font and tooltip look for every chart
 if (window.Chart) {
   Chart.defaults.font.family = "Poppins, system-ui, sans-serif";
   Chart.defaults.color = "#6c6475";
@@ -26,15 +23,12 @@ if (window.Chart) {
 }
 
 const Stats = {
-  /** Bookings whose date is in the given year. */
   inYear(bookings, year) {
     return bookings.filter(b => b.date.startsWith(String(year)));
   },
 
-  /**
-   * Year to show on the dashboard: the current year, or the latest year
-   * that actually has bookings (keeps the demo meaningful after 2026).
-   */
+  // Use this year, but if it has hardly any data fall back to the
+  // latest year that does (so the demo still looks right later on).
   reportYear(bookings) {
     const now = new Date().getFullYear();
     if (this.inYear(bookings, now).length >= 5) return now;
@@ -42,7 +36,7 @@ const Stats = {
     return years.length ? years[years.length - 1] : now;
   },
 
-  /** Count of (non-cancelled) bookings and income from completed jobs, per month. */
+  // bookings per month (not cancelled) and income per month (completed only)
   monthly(bookings, year) {
     const count = Array(12).fill(0);
     const income = Array(12).fill(0);
@@ -54,70 +48,98 @@ const Stats = {
     return { count, income };
   },
 
-  /** Number of bookings for each status. */
   byStatus(bookings) {
     return STATUSES.map(s => bookings.filter(b => b.status === s).length);
   },
 
-  /** Income (completed + confirmed, excluding cancelled) for each event type. */
+  // completed + confirmed fees, cancelled and pending are left out
   incomeByType(bookings) {
     return EVENT_TYPES.map(t => bookings
       .filter(b => b.type === t && (b.status === "Completed" || b.status === "Confirmed"))
       .reduce((sum, b) => sum + Number(b.fee), 0));
   },
 
-  /** Clients ranked by income from completed bookings. */
   topClients(bookings, clients, limit = 5) {
-    return clients.map(c => {
-      const jobs = bookings.filter(b => b.clientId === c.id && b.status === "Completed");
-      return { ...c, jobs: jobs.length, income: jobs.reduce((s, b) => s + Number(b.fee), 0) };
-    }).sort((a, b) => b.income - a.income).slice(0, limit);
+    return clients
+      .map(c => {
+        const jobs = bookings.filter(b => b.clientId === c.id && b.status === "Completed");
+        return { ...c, jobs: jobs.length, income: jobs.reduce((s, b) => s + Number(b.fee), 0) };
+      })
+      .sort((a, b) => b.income - a.income)
+      .slice(0, limit);
   }
 };
 
-/** Draw the "bookings + income per month" combo chart (bar + line). */
+// Bar = number of bookings, line = income. Two y-axes because the
+// numbers are on very different scales (5 jobs vs RM 5,000).
 function drawMonthlyChart(canvasId, bookings, year) {
   const { count, income } = Stats.monthly(bookings, year);
+
   return new Chart(document.getElementById(canvasId), {
     data: {
       labels: MONTHS,
       datasets: [
         { type: "bar", label: "Bookings", data: count, backgroundColor: CHART_COLORS.plumLight, borderRadius: 6, yAxisID: "y", order: 2 },
         { type: "line", label: "Income (RM)", data: income, borderColor: CHART_COLORS.gold, backgroundColor: CHART_COLORS.gold,
-          tension: 0.35, pointRadius: 4, borderWidth: 3, yAxisID: "y1", order: 1 }
+          tension: 0.35, pointRadius: 4, pointHoverRadius: 7, borderWidth: 3, yAxisID: "y1", order: 1 }
       ]
     },
     options: {
       interaction: { mode: "index", intersect: false },
       scales: {
-        y:  { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: "Bookings" }, grid: { color: "#f0ebf3" } },
-        y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false },
-              title: { display: true, text: "Income (RM)" }, ticks: { callback: v => "RM " + v.toLocaleString() } },
-        x:  { grid: { display: false } }
+        y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: "Bookings" }, grid: { color: "#f0ebf3" } },
+        y1: {
+          beginAtZero: true, position: "right", grid: { drawOnChartArea: false },
+          title: { display: true, text: "Income (RM)" },
+          ticks: { callback: v => "RM " + v.toLocaleString() }
+        },
+        x: { grid: { display: false } }
       },
       plugins: {
-        tooltip: { callbacks: { label: ctx => ctx.dataset.yAxisID === "y1" ? " Income: " + Fmt.rm(ctx.raw) : " Bookings: " + ctx.raw } }
+        tooltip: {
+          callbacks: {
+            label: ctx => ctx.dataset.yAxisID === "y1" ? " Income: " + Fmt.rm(ctx.raw) : " Bookings: " + ctx.raw
+          }
+        }
       }
     }
   });
 }
 
-/** Draw the booking status doughnut chart. */
+// Doughnut of booking status. Clicking a slice opens the Bookings page
+// already filtered to that status.
 function drawStatusChart(canvasId, bookings) {
   return new Chart(document.getElementById(canvasId), {
     type: "doughnut",
     data: {
       labels: STATUSES,
-      datasets: [{ data: Stats.byStatus(bookings), backgroundColor: STATUSES.map(s => CHART_COLORS.status[s]), borderWidth: 3, borderColor: "#fff" }]
+      datasets: [{
+        data: Stats.byStatus(bookings),
+        backgroundColor: STATUSES.map(s => CHART_COLORS.status[s]),
+        borderWidth: 3,
+        borderColor: "#fff",
+        hoverOffset: 8
+      }]
     },
     options: {
       cutout: "65%",
+      onClick: (evt, items) => {
+        if (items.length) location.href = "bookings.html?status=" + STATUSES[items[0].index];
+      },
+      onHover: (evt, items) => {
+        evt.native.target.style.cursor = items.length ? "pointer" : "default";
+      },
       plugins: {
         legend: { position: "bottom" },
-        tooltip: { callbacks: { label: ctx => {
-          const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
-          return ` ${ctx.label}: ${ctx.raw} (${Math.round(ctx.raw / total * 100)}%)`;
-        } } }
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+              return ` ${ctx.label}: ${ctx.raw} (${Math.round(ctx.raw / total * 100)}%)`;
+            },
+            footer: () => "Click to see these bookings"
+          }
+        }
       }
     }
   });

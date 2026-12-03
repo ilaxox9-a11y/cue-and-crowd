@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- ===== Metadata ===== -->
+  <!-- meta tags -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reports · Cue &amp; Crowd Emcee Booking Manager</title>
@@ -10,6 +10,12 @@
   <meta name="author" content="Jamilah binti Sulaiman Nasution">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#3b1f4a">
+  <meta property="og:title" content="Reports · Cue &amp; Crowd">
+  <meta property="og:description" content="Interactive charts of emcee bookings: monthly bookings and income, income by event type, and booking status.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cue &amp; Crowd">
+  <meta property="og:url" content="https://ilaxox9-a11y.github.io/cue-and-crowd/reports.html">
+  <meta property="og:image" content="https://ilaxox9-a11y.github.io/cue-and-crowd/assets/img/logo.svg">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 
   <script src="assets/js/data.js"></script>
@@ -27,7 +33,7 @@
 
   <main class="container">
 
-    <!-- ===== Page header with year filter ===== -->
+    <!-- Page header with year filter -->
     <header class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
       <div>
         <nav aria-label="breadcrumb">
@@ -48,7 +54,7 @@
       </div>
     </header>
 
-    <!-- ===== Highlights (calculated) ===== -->
+    <!-- highlight cards (worked out in reports.js) -->
     <section class="row g-3 mb-4" aria-label="Highlights">
       <div class="col-6 col-lg-3"><div class="card stat-card"><span class="stat-icon icon-green"><i class="bi bi-cash-stack"></i></span><div class="stat-value" id="hIncome">RM 0</div><div class="stat-label">Income earned (completed)</div></div></div>
       <div class="col-6 col-lg-3"><div class="card stat-card"><span class="stat-icon icon-blue"><i class="bi bi-receipt"></i></span><div class="stat-value" id="hAvg">RM 0</div><div class="stat-label">Average fee per job</div></div></div>
@@ -56,7 +62,7 @@
       <div class="col-6 col-lg-3"><div class="card stat-card"><span class="stat-icon icon-plum"><i class="bi bi-people-fill"></i></span><div class="stat-value" id="hGuests">0</div><div class="stat-label">Guests hosted</div></div></div>
     </section>
 
-    <!-- ===== Chart 1: monthly ===== -->
+    <!-- Chart 1: monthly -->
     <section class="card mb-4" aria-labelledby="c1Title">
       <div class="card-header"><h2 class="card-title-sm" id="c1Title">Bookings and income per month</h2></div>
       <div class="card-body">
@@ -66,7 +72,7 @@
     </section>
 
     <div class="row g-3 g-lg-4">
-      <!-- ===== Chart 2: income by event type ===== -->
+      <!-- Chart 2: income by event type -->
       <section class="col-lg-7" aria-labelledby="c2Title">
         <div class="card h-100">
           <div class="card-header"><h2 class="card-title-sm" id="c2Title">Income by event type</h2></div>
@@ -77,17 +83,18 @@
         </div>
       </section>
 
-      <!-- ===== Chart 3: status ===== -->
+      <!-- Chart 3: status -->
       <section class="col-lg-5" aria-labelledby="c3Title">
         <div class="card h-100">
           <div class="card-header"><h2 class="card-title-sm" id="c3Title">Booking status</h2></div>
           <div class="card-body">
             <div class="chart-box"><canvas id="statusChart" role="img" aria-label="Booking status"></canvas></div>
+            <p class="small text-muted text-center mt-2 mb-0"><i class="bi bi-hand-index me-1"></i>Click a slice to open those bookings</p>
           </div>
         </div>
       </section>
 
-      <!-- ===== Table: breakdown by event type ===== -->
+      <!-- Table: breakdown by event type -->
       <section class="col-12" aria-labelledby="tTitle">
         <div class="card">
           <div class="card-header"><h2 class="card-title-sm" id="tTitle">Breakdown by event type</h2></div>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- ===== Metadata ===== -->
+  <!-- meta tags -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bookings · Cue &amp; Crowd Emcee Booking Manager</title>
@@ -10,6 +10,12 @@
   <meta name="author" content="Jamilah binti Sulaiman Nasution">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#3b1f4a">
+  <meta property="og:title" content="Bookings · Cue &amp; Crowd">
+  <meta property="og:description" content="List of all emcee bookings with search, filters, sorting, and add, edit and delete functions.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cue &amp; Crowd">
+  <meta property="og:url" content="https://ilaxox9-a11y.github.io/cue-and-crowd/bookings.html">
+  <meta property="og:image" content="https://ilaxox9-a11y.github.io/cue-and-crowd/assets/img/logo.svg">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 
   <script src="assets/js/data.js"></script>
@@ -27,7 +33,7 @@
 
   <main class="container">
 
-    <!-- ===== Page header ===== -->
+    <!-- Page header -->
     <header class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
       <div>
         <nav aria-label="breadcrumb">
@@ -45,7 +51,7 @@
       </div>
     </header>
 
-    <!-- ===== Filters ===== -->
+    <!-- Filters -->
     <section class="card mb-4" aria-label="Search and filter">
       <div class="card-body">
         <div class="row g-2 g-md-3 align-items-end">
@@ -79,7 +85,7 @@
       </div>
     </section>
 
-    <!-- ===== Bookings table ===== -->
+    <!-- Bookings table -->
     <section class="card" aria-labelledby="tableTitle">
       <div class="card-header d-flex justify-content-between align-items-center">
         <h2 class="card-title-sm" id="tableTitle">Booking list</h2>
@@ -109,7 +115,7 @@
     </section>
   </main>
 
-  <!-- ===== Add / Edit booking modal ===== -->
+  <!-- Add / Edit booking modal -->
   <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
       <form class="modal-content" id="bookingForm" novalidate>
@@ -175,7 +181,7 @@
     </div>
   </div>
 
-  <!-- ===== Delete confirmation modal ===== -->
+  <!-- Delete confirmation modal -->
   <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -192,7 +198,7 @@
     </div>
   </div>
 
-  <!-- ===== Toast for feedback messages ===== -->
+  <!-- Toast for feedback messages -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
     <div id="toast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
       <div class="d-flex">

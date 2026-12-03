@@ -1,14 +1,10 @@
-/* =========================================================================
-   data.js — Sample dataset & data helpers (the "Model" layer)
-   Cue & Crowd · Emcee Booking Manager
-   -------------------------------------------------------------------------
-   There is no database in this prototype. The seed data below is copied
-   into the browser's localStorage the first time the app runs, so any
-   booking you add, edit or delete stays saved in your browser.
-   All names and contact details are fictional sample data.
-   ========================================================================= */
+// data.js
+// Sample data and small helper functions used by every page.
+// No database here: the first time the app opens, the sample data is copied
+// into localStorage, and after that all changes are saved there.
+// All names, phone numbers and emails are made up.
 
-/* ---------- Seed data: clients ---------- */
+// ---- clients ----
 const SEED_CLIENTS = [
   { id: "C01", name: "Nilai Tech Solutions Sdn Bhd", type: "Corporate",     contact: "Encik Hafiz Rahman",   phone: "012-345 6781", email: "events@nilaitech.example",      city: "Nilai",         since: "2024-03-12" },
   { id: "C02", name: "Seri Melati Event Planner",    type: "Event Planner", contact: "Puan Salmah Idris",    phone: "013-222 4810", email: "salmah@serimelati.example",     city: "Seremban",      since: "2023-08-01" },
@@ -24,10 +20,10 @@ const SEED_CLIENTS = [
   { id: "C12", name: "Keluarga Rajendran",           type: "Private",       contact: "Mr S. Rajendran",      phone: "014-889 2016", email: "rajendran.fam@example.com",     city: "Nilai",         since: "2026-05-30" }
 ];
 
-/* ---------- Seed data: bookings ----------
-   fee is in Ringgit Malaysia (RM). status: Completed | Confirmed | Pending | Cancelled */
+// ---- bookings ----
+// fee is in RM; status is Completed, Confirmed, Pending or Cancelled
 const SEED_BOOKINGS = [
-  { id: "BK-2601", clientId: "C11", event: "Majlis Sambutan Tahun Baharu Komuniti", type: "Official Ceremony", date: "2026-01-10", time: "20:00", venue: "Dewan Orang Ramai Bahau",        guests: 400, fee: 800,  status: "Completed", notes: "Bilingual script (BM/EN)." },
+  { id: "BK-2601", clientId: "C11", event: "Majlis Sambutan Tahun Baharu Komuniti", type: "Official Ceremony", date: "2026-01-10", time: "20:00", venue: "Istana Besar Seri Menanti",        guests: 400, fee: 800,  status: "Completed", notes: "Bilingual script (BM/EN)." },
   { id: "BK-2602", clientId: "C04", event: "Hari Anugerah Cemerlang",                type: "School Event",      date: "2026-01-24", time: "08:30", venue: "Dewan Besar SMK Taman Bukit Indah", guests: 900, fee: 500,  status: "Completed", notes: "Protocol for VIP arrival." },
   { id: "BK-2603", clientId: "C07", event: "Majlis Perkahwinan Aiman & Sofea",       type: "Wedding",           date: "2026-02-07", time: "11:00", venue: "Dewan Seri Kenanga, Seremban 2",  guests: 800, fee: 1200, status: "Completed", notes: "Bersanding at 1:30 pm." },
   { id: "BK-2604", clientId: "C01", event: "Annual Kick-off Dinner 2026",            type: "Corporate Dinner",  date: "2026-02-20", time: "19:30", venue: "Ballroom, Hotel Seri Linggi",     guests: 350, fee: 2000, status: "Completed", notes: "Lucky draw segment." },
@@ -48,27 +44,27 @@ const SEED_BOOKINGS = [
   { id: "BK-2619", clientId: "C09", event: "Hari Terbuka Akademi",                   type: "School Event",      date: "2026-10-10", time: "09:00", venue: "Kampus Akademi Kemahiran Mantin", guests: 700, fee: 650,  status: "Completed", notes: "" },
   { id: "BK-2620", clientId: "C05", event: "Malam Kebudayaan Belia",                 type: "Community Event",   date: "2026-10-24", time: "20:00", venue: "Dewan Orang Ramai Rantau",        guests: 500, fee: 700,  status: "Completed", notes: "Cultural performances." },
   { id: "BK-2621", clientId: "C07", event: "Majlis Akikah & Kesyukuran",             type: "Community Event",   date: "2026-11-07", time: "11:00", venue: "Rumah keluarga, Seremban 2",      guests: 200, fee: 350,  status: "Completed", notes: "" },
-  { id: "BK-2622", clientId: "C08", event: "Company Family Day (referral)",          type: "Corporate Event",   date: "2026-11-21", time: "08:00", venue: "Taman Tasik Seremban",            guests: 300, fee: 900,  status: "Confirmed", notes: "Games emcee." },
-  { id: "BK-2623", clientId: "C03", event: "Majlis Penyampaian Hadiah Pertandingan", type: "Community Event",   date: "2026-11-28", time: "15:00", venue: "Dewan Kelab Rekreasi Labu",       guests: 250, fee: 450,  status: "Confirmed", notes: "" },
+  { id: "BK-2622", clientId: "C08", event: "Company Family Day (referral)",          type: "Corporate Event",   date: "2026-11-21", time: "08:00", venue: "Taman Tasik Seremban",            guests: 300, fee: 900,  status: "Completed", notes: "Games emcee." },
+  { id: "BK-2623", clientId: "C03", event: "Majlis Penyampaian Hadiah Pertandingan", type: "Community Event",   date: "2026-11-28", time: "15:00", venue: "Dewan Kelab Rekreasi Labu",       guests: 250, fee: 450,  status: "Completed", notes: "" },
   { id: "BK-2624", clientId: "C01", event: "Year-End Appreciation Dinner",           type: "Corporate Dinner",  date: "2026-12-05", time: "19:30", venue: "Ballroom, Hotel Seri Linggi",     guests: 380, fee: 2000, status: "Confirmed", notes: "Long-service awards." },
   { id: "BK-2625", clientId: "C02", event: "Majlis Perkahwinan Irfan & Balqis",      type: "Wedding",           date: "2026-12-12", time: "11:00", venue: "Dewan Seri Kenanga, Seremban 2",  guests: 1000, fee: 1300, status: "Confirmed", notes: "Merenjis & bersanding." },
   { id: "BK-2626", clientId: "C10", event: "New Year's Eve Countdown Party",         type: "Corporate Event",   date: "2026-12-31", time: "21:00", venue: "Poolside, Hotel Seri Linggi",     guests: 600, fee: 2500, status: "Pending",   notes: "Awaiting contract." },
   { id: "BK-2627", clientId: "C12", event: "Engagement Ceremony — Kavitha & Arun",   type: "Wedding",           date: "2027-01-16", time: "10:00", venue: "Dewan Komuniti Nilai",            guests: 200, fee: 600,  status: "Confirmed", notes: "New date after postponement." },
   { id: "BK-2628", clientId: "C04", event: "Hari Anugerah Cemerlang 2027",           type: "School Event",      date: "2027-01-23", time: "08:30", venue: "Dewan Besar SMK Taman Bukit Indah", guests: 900, fee: 500, status: "Pending",   notes: "Waiting for school letter." },
-  { id: "BK-2629", clientId: "C11", event: "Program Jelajah Komuniti",               type: "Official Ceremony", date: "2027-02-06", time: "09:00", venue: "Dewan Orang Ramai Bahau",         guests: 500, fee: 800,  status: "Pending",   notes: "" },
+  { id: "BK-2629", clientId: "C11", event: "Istiadat Pengurniaan Pingat",               type: "Official Ceremony", date: "2027-02-06", time: "09:00", venue: "Istana Besar Seri Menanti",         guests: 500, fee: 800,  status: "Pending",   notes: "" },
   { id: "BK-2630", clientId: "C06", event: "Business Networking Night",              type: "Corporate Event",   date: "2027-02-20", time: "19:00", venue: "Auditorium Dewan Usahawan",       guests: 200, fee: 1000, status: "Pending",   notes: "Quote sent." }
 ];
 
-/* ---------- Constants used by forms and filters ---------- */
+// lists for the dropdowns
 const EVENT_TYPES = ["Wedding", "Corporate Dinner", "Corporate Event", "Official Ceremony", "School Event", "Community Event"];
 const STATUSES    = ["Confirmed", "Pending", "Completed", "Cancelled"];
 
-/* localStorage keys (versioned so a future change can reset old data) */
-const STORE_KEYS = { bookings: "cc_bookings_v1", clients: "cc_clients_v1" };
+// "_v2" so a browser that still has the old sample data loads the new one
+const STORE_KEYS = { bookings: "cc_bookings_v2", clients: "cc_clients_v2" };
 
-/* ---------- DataStore: read/write helpers ---------- */
+// read / write helpers for localStorage
 const DataStore = {
-  /** Copy seed data into localStorage if it is not there yet. */
+  // first visit: copy the sample data in
   init() {
     if (!localStorage.getItem(STORE_KEYS.bookings)) {
       localStorage.setItem(STORE_KEYS.bookings, JSON.stringify(SEED_BOOKINGS));
@@ -78,55 +74,58 @@ const DataStore = {
     }
   },
 
-  /** Return all bookings (array of objects). */
   getBookings() {
     this.init();
-    try { return JSON.parse(localStorage.getItem(STORE_KEYS.bookings)) || []; }
-    catch (e) { return [...SEED_BOOKINGS]; }
+    try {
+      return JSON.parse(localStorage.getItem(STORE_KEYS.bookings)) || [];
+    } catch (e) {
+      return [...SEED_BOOKINGS];
+    }
   },
 
-  /** Save the full bookings array. */
   saveBookings(list) {
     localStorage.setItem(STORE_KEYS.bookings, JSON.stringify(list));
   },
 
-  /** Return all clients. */
   getClients() {
     this.init();
-    try { return JSON.parse(localStorage.getItem(STORE_KEYS.clients)) || []; }
-    catch (e) { return [...SEED_CLIENTS]; }
+    try {
+      return JSON.parse(localStorage.getItem(STORE_KEYS.clients)) || [];
+    } catch (e) {
+      return [...SEED_CLIENTS];
+    }
   },
 
-  /** Find one client by id. */
   getClient(id) {
     return this.getClients().find(c => c.id === id);
   },
 
-  /** Create the next booking id, e.g. BK-2631. */
+  // highest id + 1, e.g. BK-2631
   nextBookingId() {
     const nums = this.getBookings().map(b => parseInt(b.id.replace("BK-", ""), 10));
     return "BK-" + (Math.max(2600, ...nums) + 1);
   },
 
-  /** Put the original sample data back (used by "Reset sample data"). */
+  // for the "Reset sample data" button
   reset() {
     localStorage.setItem(STORE_KEYS.bookings, JSON.stringify(SEED_BOOKINGS));
     localStorage.setItem(STORE_KEYS.clients, JSON.stringify(SEED_CLIENTS));
   }
 };
 
-/* ---------- Formatting helpers shared by every page ---------- */
 const Fmt = {
-  /** 1500 -> "RM 1,500" */
-  rm(n) { return "RM " + Number(n || 0).toLocaleString("en-MY"); },
+  // 1500 -> "RM 1,500"
+  rm(n) {
+    return "RM " + Number(n || 0).toLocaleString("en-MY");
+  },
 
-  /** "2026-02-07" -> "7 Feb 2026" */
+  // "2026-02-07" -> "7 Feb 2026"
   date(iso) {
     const d = new Date(iso + "T00:00:00");
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   },
 
-  /** "19:30" -> "7:30 PM" */
+  // "19:30" -> "7:30 PM"
   time(t) {
     if (!t) return "";
     const [h, m] = t.split(":").map(Number);
@@ -134,24 +133,25 @@ const Fmt = {
     return ((h % 12) || 12) + ":" + String(m).padStart(2, "0") + " " + suffix;
   },
 
-  /** Bootstrap badge class for each status. */
   statusClass(status) {
-    return { Confirmed: "badge-confirmed", Pending: "badge-pending", Completed: "badge-completed", Cancelled: "badge-cancelled" }[status] || "text-bg-secondary";
+    const map = { Confirmed: "badge-confirmed", Pending: "badge-pending", Completed: "badge-completed", Cancelled: "badge-cancelled" };
+    return map[status] || "text-bg-secondary";
   },
 
-  /** Escape text before placing it in HTML (prevents broken markup / XSS). */
+  // escape text before it goes into innerHTML, otherwise a booking
+  // name with < or & would break the table
   esc(str) {
     return String(str ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   }
 };
 
-/** Today's date as "YYYY-MM-DD" in local time (used to find upcoming events). */
+// today as "YYYY-MM-DD" in local time (toISOString would give UTC)
 function todayISO() {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
 
-/** Turn an array of objects into a CSV file and download it (Download feature). */
+// turns an array of objects into a .csv file and downloads it
 function downloadCSV(filename, rows) {
   if (!rows.length) return;
   const headers = Object.keys(rows[0]);

@@ -1,25 +1,20 @@
-/* =========================================================================
-   style.css — Custom theme for Cue & Crowd (on top of Bootstrap 5)
-   -------------------------------------------------------------------------
-   1. Theme variables      5. Dashboard stat cards
-   2. Base / layout        6. Tables, badges, client cards
-   3. Navbar               7. Login page
-   4. Footer               8. Responsive tweaks (media queries)
-   ========================================================================= */
+/* Cue & Crowd theme - sits on top of Bootstrap 5.
+   Colours: plum like a stage curtain, gold like a spotlight. */
 
-/* ---------- 1. Theme variables ---------- */
+
+/* colours and Bootstrap overrides */
 :root {
-  --cc-plum: #3b1f4a;        /* main brand colour (stage curtain) */
+  --cc-plum: #3b1f4a;        /* main colour */
   --cc-plum-dark: #26122f;
   --cc-plum-soft: #f3eef6;
-  --cc-gold: #e0b44c;        /* accent (spotlight) */
+  --cc-gold: #e0b44c;        /* accent */
   --cc-gold-dark: #b98c22;
   --cc-ink: #1f1a24;
   --cc-muted: #6c6475;
   --cc-bg: #f7f5f9;
   --cc-radius: 14px;
 
-  /* Override Bootstrap defaults */
+  /* make Bootstrap use my colours and font */
   --bs-body-font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --bs-body-color: var(--cc-ink);
   --bs-primary: var(--cc-plum);
@@ -28,7 +23,7 @@
   --bs-link-hover-color: var(--cc-gold-dark);
 }
 
-/* ---------- 2. Base / layout ---------- */
+/* --- base --- */
 body {
   background: var(--cc-bg);
   min-height: 100vh;
@@ -86,13 +81,13 @@ h1, h2, h3, .h1, .h2, .h3 { font-weight: 600; letter-spacing: -0.01em; }
 }
 .btn-gold:hover { background: var(--cc-gold-dark); color: #fff; }
 
-/* Visible keyboard focus (accessibility) */
+/* gold focus ring so keyboard users can see where they are */
 .form-control:focus, .form-select:focus, .btn:focus-visible {
   border-color: var(--cc-gold);
   box-shadow: 0 0 0 .2rem rgba(224, 180, 76, .35);
 }
 
-/* ---------- 3. Navbar ---------- */
+/* --- navbar --- */
 .app-navbar {
   background: var(--cc-plum);
   box-shadow: 0 2px 12px rgba(0, 0, 0, .15);
@@ -125,7 +120,7 @@ h1, h2, h3, .h1, .h2, .h3 { font-weight: 600; letter-spacing: -0.01em; }
   display: inline-flex; align-items: center; justify-content: center;
 }
 
-/* ---------- 4. Footer ---------- */
+/* --- footer --- */
 .app-footer { background: var(--cc-plum-dark); color: #fff; margin-top: 3rem; }
 .app-footer a { color: #e9dff0; text-decoration: none; }
 .app-footer a:hover { color: var(--cc-gold); }
@@ -134,7 +129,7 @@ h1, h2, h3, .h1, .h2, .h3 { font-weight: 600; letter-spacing: -0.01em; }
 .footer-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--cc-gold); margin-bottom: .75rem; }
 .footer-rule { border-color: rgba(255, 255, 255, .15); opacity: 1; }
 
-/* ---------- 5. Dashboard stat cards ---------- */
+/* --- dashboard --- */
 .welcome-banner {
   background: linear-gradient(120deg, var(--cc-plum) 0%, #5a3170 100%);
   color: #fff;
@@ -175,7 +170,7 @@ h1, h2, h3, .h1, .h2, .h3 { font-weight: 600; letter-spacing: -0.01em; }
 .date-chip .day { font-size: 1.25rem; font-weight: 700; display: block; }
 .date-chip .mon { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; }
 
-/* ---------- 6. Tables, badges, client cards ---------- */
+/* --- tables, badges, client cards --- */
 .table { --bs-table-hover-bg: #faf7fc; }
 .table thead th {
   font-size: .78rem; text-transform: uppercase; letter-spacing: .05em;
@@ -205,10 +200,12 @@ th.sortable .bi { font-size: .7rem; opacity: .6; }
 .mini-stat strong { display: block; font-size: 1.05rem; }
 .mini-stat span { font-size: .75rem; color: var(--cc-muted); }
 
+.min-w-0 { min-width: 0; }   /* lets text-truncate work inside flex rows */
+
 .empty-state { text-align: center; color: var(--cc-muted); padding: 2.5rem 1rem; }
 .empty-state .bi { font-size: 2rem; display: block; margin-bottom: .5rem; }
 
-/* ---------- 7. Login page ---------- */
+/* --- login page --- */
 .auth-page {
   background:
     radial-gradient(circle at 15% 20%, rgba(224, 180, 76, .25), transparent 35%),
@@ -227,7 +224,7 @@ th.sortable .bi { font-size: .7rem; opacity: .6; }
 .demo-box code { color: var(--cc-plum); font-weight: 600; }
 .auth-page .app-footer { margin-top: 0; }
 
-/* Small shake animation for a wrong password */
+/* shake the login card on a wrong password */
 .shake { animation: shake .35s; }
 @keyframes shake {
   20%, 60% { transform: translateX(-6px); }
@@ -238,7 +235,7 @@ th.sortable .bi { font-size: .7rem; opacity: .6; }
 .terms-content h2 { font-size: 1.15rem; margin-top: 1.75rem; }
 .terms-content p, .terms-content li { color: #3d3545; }
 
-/* ---------- 8. Responsive tweaks ---------- */
+/* --- mobile / tablet --- */
 @media (max-width: 991.98px) {
   .app-navbar .navbar-collapse { padding-top: .75rem; }
   .app-navbar .dropdown { padding-bottom: .5rem; }
@@ -249,7 +246,7 @@ th.sortable .bi { font-size: .7rem; opacity: .6; }
   .auth-intro h1 { font-size: 1.8rem; }
   .chart-box { height: 260px; }
   .stat-card .stat-value { font-size: 1.3rem; }
-  /* Hide less important table columns on phones */
+  /* hide the less important table columns on phones */
   .hide-sm { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

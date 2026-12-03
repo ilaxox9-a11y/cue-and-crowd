@@ -1,17 +1,17 @@
-/* =========================================================================
-   login.js — Login & Register page behaviour
-   ========================================================================= */
+// login.js - login and register tabs on index.html
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Already logged in? Go straight to the dashboard.
+  // no need to see the login page again if already logged in
   if (Auth.isLoggedIn()) {
     window.location.replace("dashboard.html");
     return;
   }
 
-  /* ---------- Notice from the URL (?logout=1 or ?auth=required) ---------- */
+  const $ = id => document.getElementById(id);
+
+  // message passed from other pages (?logout=1 or ?auth=required)
   const params = new URLSearchParams(window.location.search);
-  const notice = document.getElementById("pageNotice");
+  const notice = $("pageNotice");
   if (params.has("logout")) {
     notice.textContent = "You have been logged out successfully.";
     notice.classList.add("alert-success");
@@ -22,9 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
     notice.classList.remove("d-none");
   }
 
-  /* ---------- Show / hide password ---------- */
-  const pwInput = document.getElementById("loginPassword");
-  const toggleBtn = document.getElementById("togglePassword");
+  // show / hide password button
+  const pwInput = $("loginPassword");
+  const toggleBtn = $("togglePassword");
   toggleBtn.addEventListener("click", () => {
     const show = pwInput.type === "password";
     pwInput.type = show ? "text" : "password";
@@ -32,79 +32,72 @@ document.addEventListener("DOMContentLoaded", () => {
     toggleBtn.setAttribute("aria-label", show ? "Hide password" : "Show password");
   });
 
-  /* ---------- Login form ---------- */
-  const loginForm = document.getElementById("loginForm");
-  const loginError = document.getElementById("loginError");
-  const card = document.getElementById("authCard");
+  // ---- Login ----
+  const loginForm = $("loginForm");
+  const loginError = $("loginError");
+  const card = $("authCard");
 
-  loginForm.addEventListener("submit", (e) => {
+  loginForm.addEventListener("submit", e => {
     e.preventDefault();
-    const username = document.getElementById("loginUsername").value;
-    const password = pwInput.value;
-    const remember = document.getElementById("rememberMe").checked;
 
-    const result = Auth.login(username, password, remember);
+    const result = Auth.login($("loginUsername").value, pwInput.value, $("rememberMe").checked);
     if (result.ok) {
       window.location.href = "dashboard.html";
       return;
     }
 
-    // Show the error, mark the fields red and shake the card
+    // wrong login: show message, red inputs and a small shake
     loginError.querySelector("span").textContent = result.message;
     loginError.classList.remove("d-none");
-    document.getElementById("loginUsername").classList.add("is-invalid");
+    $("loginUsername").classList.add("is-invalid");
     pwInput.classList.add("is-invalid");
+
     card.classList.remove("shake");
-    void card.offsetWidth;            // restart the animation
+    void card.offsetWidth; // trick to replay the CSS animation
     card.classList.add("shake");
+
     pwInput.value = "";
     pwInput.focus();
   });
 
-  // Clear the red state as soon as the user types again
   ["loginUsername", "loginPassword"].forEach(id => {
-    document.getElementById(id).addEventListener("input", (e) => e.target.classList.remove("is-invalid"));
+    $(id).addEventListener("input", e => e.target.classList.remove("is-invalid"));
   });
 
-  /* ---------- Register form ---------- */
-  const regForm = document.getElementById("registerForm");
-  const regSuccess = document.getElementById("registerSuccess");
-  const regFields = ["regName", "regUsername", "regEmail", "regPassword", "regConfirm"];
+  // ---- Register ----
+  const regForm = $("registerForm");
+  const regFields = ["regName", "regUsername", "regEmail", "regPassword", "regConfirm", "regTerms"];
 
-  regForm.addEventListener("submit", (e) => {
+  regForm.addEventListener("submit", e => {
     e.preventDefault();
-    // Reset previous errors
-    regFields.concat("regTerms").forEach(id => document.getElementById(id).classList.remove("is-invalid"));
-    regSuccess.classList.add("d-none");
+    regFields.forEach(id => $(id).classList.remove("is-invalid"));
 
     const data = {
-      name: document.getElementById("regName").value,
-      username: document.getElementById("regUsername").value,
-      email: document.getElementById("regEmail").value,
-      password: document.getElementById("regPassword").value,
-      confirm: document.getElementById("regConfirm").value
+      name: $("regName").value,
+      username: $("regUsername").value,
+      email: $("regEmail").value,
+      password: $("regPassword").value,
+      confirm: $("regConfirm").value
     };
 
-    // Terms must be accepted first
-    const terms = document.getElementById("regTerms");
-    if (!terms.checked) {
-      terms.classList.add("is-invalid");
+    if (!$("regTerms").checked) {
+      $("regTerms").classList.add("is-invalid");
       return;
     }
 
     const result = Auth.register(data);
     if (!result.ok) {
-      const field = document.getElementById(result.field);
+      const field = $(result.field);
       field.classList.add("is-invalid");
       field.nextElementSibling.textContent = result.message;
       field.focus();
       return;
     }
 
-    // Success: switch to the Login tab with the username filled in
+    // done - go back to the login tab with the username already typed in
     regForm.reset();
-    bootstrap.Tab.getOrCreateInstance(document.getElementById("login-tab")).show();
-    document.getElementById("loginUsername").value = data.username.trim().toLowerCase();
+    bootstrap.Tab.getOrCreateInstance($("login-tab")).show();
+    $("loginUsername").value = data.username.trim().toLowerCase();
     loginError.classList.add("d-none");
     notice.className = "alert alert-success py-2 small";
     notice.textContent = "Account created! You can log in now.";
